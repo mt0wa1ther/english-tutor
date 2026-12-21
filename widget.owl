@@ -6,7 +6,7 @@ widget "english-tutor" {
   meta {
     owl: 12
     description: "English Tutor: 10k+ words, SM-2, RU/EN writing, difficulty levels"
-    version: "7.2.0"
+    version: "7.3.0"
     license: "MIT"
     category: "education"
   }
@@ -20,14 +20,14 @@ widget "english-tutor" {
     Text {
       text: "📗Ур.${lesson.band} • Lv.${lesson.level} ${lesson.rank} • 🔥${lesson.streak}д"
       style: "label"
-      color: "#FFCA28"
+      opacity: 0.85
       maxLines: 1
       fill: width
     }
     Text {
       text: "${lesson.progress_bar} 🎯${lesson.daily_text} 🏆${lesson.mastery_text} 📚${lesson.total_count} ⚡${lesson.xp}"
       style: "label"
-      color: "#81D4FA"
+      opacity: 0.65
       maxLines: 1
       fill: width
     }
@@ -40,25 +40,25 @@ widget "english-tutor" {
       Text {
         text: "${lesson.word}"
         style: "title"
-        color: "#FFD54F"
         maxLines: 1
       }
       Text {
         text: "${lesson.phonetic}"
         style: "label"
-        color: "#81D4FA"
+        opacity: 0.6
         maxLines: 1
       }
       Text {
         text: "${lesson.translation}"
-        color: "#A5D6A7"
+        style: "title"
+        opacity: 0.9
         maxLines: 2
         minLines: 1
       }
       Text {
         text: "${lesson.example}"
         style: "label"
-        color: "#B0BEC5"
+        opacity: 0.6
         maxLines: 2
       }
     }
