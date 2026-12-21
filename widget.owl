@@ -6,7 +6,7 @@ widget "english-tutor" {
   meta {
     owl: 12
     description: "English Tutor: 10k+ words, SM-2, RU/EN writing, difficulty levels"
-    version: "7.3.0"
+    version: "7.4.0"
     license: "MIT"
     category: "education"
   }
@@ -40,6 +40,7 @@ widget "english-tutor" {
       Text {
         text: "${lesson.word}"
         style: "title"
+        color: "#4DD0E1"
         maxLines: 1
       }
       Text {
@@ -51,7 +52,8 @@ widget "english-tutor" {
       Text {
         text: "${lesson.translation}"
         style: "title"
-        opacity: 0.9
+        color: "#4DD0E1"
+        opacity: 0.85
         maxLines: 2
         minLines: 1
       }
