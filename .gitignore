@@ -1,0 +1,4 @@
+*.bak
+*.tmp
+state.json
+widget.json
