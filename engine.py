@@ -225,6 +225,13 @@ def pick_queue(s, cfg, bank, bank_map, today_only=False):
         elif pool_new: q.append(pool_new.pop(random.randrange(len(pool_new))))
     return q
 
+def _fmt_num(n):
+    n = int(n or 0)
+    if n >= 1000000: return f"{n/1000000:.1f}M".replace(".0M","M")
+    if n >= 10000: return f"{n//1000}k"
+    if n >= 1000: return f"{n/1000:.1f}k".replace(".0k","k")
+    return str(n)
+
 def bar_info(s, bank):
     usable = [w for w in bank if not w.get("excluded")]
     total = max(1, len(usable))
@@ -232,8 +239,8 @@ def bar_info(s, bank):
     for k, p in s["progress"].items():
         if p.get("reps",0) > 0: learned += 1
         if p.get("reps",0) >= 3 and p.get("interval",0) >= 10: mastered += 1
-    filled = int(10*learned/total)
-    return "▓"*filled + "░"*(10-filled), learned, mastered, total
+    filled = int(5*learned/total)
+    return "▓"*filled + "░"*(5-filled), learned, mastered, total
 
 def emit(s, cfg, bank):
     bank_map = get_bank_map(bank)
@@ -251,25 +258,26 @@ def emit(s, cfg, bank):
         rev = s.get("reveal_mode", True)
         payload = {
             "word": cur["word"], "phonetic": cur.get("phonetic",""),
-            "translation": cur["translation"] if rev else "👁 Нажми «Показ»",
-            "example": cur.get("example","") if rev else "💡 Режим самопроверки",
-            "toggle_label": "🙈 Скрыть" if rev else "👁 Показ",
+            "translation": cur["translation"] if rev else "👁 Нажми на глаз",
+            "example": cur.get("example","") if rev else "💡 Сначала вспомни сам",
+            "toggle_label": "🙈" if rev else "👁",
         }
     else:
         payload = {
             "word": "🎉 Цель дня!", "phonetic": "Отличная работа",
             "translation": "Все слова на сегодня повторены",
-            "example": "Закрепи через 🔁 День", "toggle_label": "👁 Показ",
+            "example": "Закрепи через 🔁 День", "toggle_label": "👁",
         }
+    total_short = _fmt_num(total)
     payload.update({
-        "progress_bar": f"{bar} {learned}/{total}",
+        "progress_bar": f"{bar} {_fmt_num(learned)}/{total_short}",
         "daily_text": f"{s.get('reviews_today',0)}/{cfg['daily_goal']}",
         "today_count": len(s.get("today_words",[])),
-        "total_count": total,
+        "total_count": total_short,
         "band": s.get("band", 1),
         "xp": s.get("xp",0), "level": lvl, "rank": rank,
         "streak": s.get("streak",0),
-        "mastery_text": f"{mastered}/{total}"
+        "mastery_text": f"{_fmt_num(mastered)}"
     })
     save_state(s)
     print(json.dumps(payload, ensure_ascii=False))

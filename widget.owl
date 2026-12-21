@@ -6,7 +6,7 @@ widget "english-tutor" {
   meta {
     owl: 12
     description: "English Tutor: 10k+ words, SM-2, RU/EN writing, difficulty levels"
-    version: "7.0.0"
+    version: "7.1.0"
     license: "MIT"
     category: "education"
   }
@@ -14,21 +14,31 @@ widget "english-tutor" {
   Column {
     fill: width
     weight: 1
-    gap: 4
-    padding: 6
+    gap: 3
+    padding: 5
     scroll: true
-    Text { text: "📗Ур.${lesson.band} • Lv.${lesson.level} ${lesson.rank} • 🔥${lesson.streak}д • ⚡${lesson.xp}" style: "label" maxLines: 1 fill: width }
-    Text { text: "${lesson.progress_bar} 🎯${lesson.daily_text} 🏆${lesson.mastery_text} 📚${lesson.total_count}" style: "label" maxLines: 1 fill: width }
+    Text {
+      text: "📗Ур.${lesson.band} • Lv.${lesson.level} ${lesson.rank} • 🔥${lesson.streak}д"
+      style: "label"
+      maxLines: 1
+      fill: width
+    }
+    Text {
+      text: "${lesson.progress_bar} 🎯${lesson.daily_text} 🏆${lesson.mastery_text} 📚${lesson.total_count} ⚡${lesson.xp}"
+      style: "label"
+      maxLines: 1
+      fill: width
+    }
     Column {
       fill: width
       weight: 1
       gap: 2
       padding: 6
       background: "surface"
-      Text { text: "${lesson.word}" style: "title" maxLines: 1 weight: 1 }
+      Text { text: "${lesson.word}" style: "title" maxLines: 1 }
       Text { text: "${lesson.phonetic}" style: "label" maxLines: 1 }
-      Text { text: "${lesson.translation}" style: "title" maxLines: 2 minLines: 1 }
-      Text { text: "${lesson.example}" style: "label" maxLines: 1 }
+      Text { text: "${lesson.translation}" maxLines: 2 minLines: 1 }
+      Text { text: "${lesson.example}" style: "label" maxLines: 2 }
     }
     Row {
       fill: width
@@ -36,14 +46,7 @@ widget "english-tutor" {
       Button { text: "${lesson.toggle_label}" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --toggle") }
       Button { text: "⌨️ Писать" fill: width weight: 2 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --quiz") }
       Button { text: "⏭" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --skip") }
-    }
-    Row {
-      fill: width
-      gap: 4
-      Button { text: "🔁 День (${lesson.today_count})" fill: width weight: 2 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --today") }
-      Button { text: "📊" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --stats") }
-      Button { text: "📥" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --download-bank") }
-      Button { text: "🗑" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --reset-confirm") }
+      Button { text: "🔁${lesson.today_count}" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --today") }
     }
     Row {
       fill: width
@@ -51,6 +54,9 @@ widget "english-tutor" {
       Button { text: "😰" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --review again") }
       Button { text: "😐" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --review good") }
       Button { text: "😎" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --review easy") }
+      Button { text: "📊" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --stats") }
+      Button { text: "📥" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --download-bank") }
+      Button { text: "🗑" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --reset-confirm") }
     }
   }
 }
