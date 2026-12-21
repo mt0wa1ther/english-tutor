@@ -18,14 +18,17 @@ widget "english-tutor" {
     padding: 5
     scroll: true
     Text {
-      text: "📗Ур.${lesson.band} • Lv.${lesson.level} ${lesson.rank} • 🔥${lesson.streak}д"
+      text: "📗Ур.${lesson.band} • Lv.${lesson.level} ${lesson.rank} • 🔥${lesson.streak}д • ⚡${lesson.xp}"
       style: "label"
-      opacity: 0.85
       maxLines: 1
       fill: width
     }
     Text {
-      text: "${lesson.progress_bar} 🎯${lesson.daily_text} 🏆${lesson.mastery_text} 📚${lesson.total_count} ⚡${lesson.xp}"
+      text: "${lesson.progress_bar} 🎯${lesson.daily_text} 🏆${lesson.mastery_text} 📚${lesson.total_count}"
+      style: "label"
+      maxLines: 1
+      fill: width
+    } 🏆${lesson.mastery_text} 📚${lesson.total_count} ⚡${lesson.xp}"
       style: "label"
       opacity: 0.65
       maxLines: 1
@@ -42,6 +45,7 @@ widget "english-tutor" {
         style: "title"
         color: "#4DD0E1"
         maxLines: 1
+        color: "#4DD0E1"
       }
       Text {
         text: "${lesson.phonetic}"
@@ -56,6 +60,7 @@ widget "english-tutor" {
         opacity: 0.85
         maxLines: 2
         minLines: 1
+        color: "#4DD0E1"
       }
       Text {
         text: "${lesson.example}"
