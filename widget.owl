@@ -6,7 +6,7 @@ widget "english-tutor" {
   meta {
     owl: 12
     description: "English Tutor: 10k+ words, SM-2, RU/EN writing, difficulty levels"
-    version: "7.4.0"
+    version: "7.6.0"
     license: "MIT"
     category: "education"
   }
@@ -18,19 +18,14 @@ widget "english-tutor" {
     padding: 5
     scroll: true
     Text {
-      text: "📗Ур.${lesson.band} • Lv.${lesson.level} ${lesson.rank} • 🔥${lesson.streak}д • ⚡${lesson.xp}"
+      text: "Ур.${lesson.band} | Lv.${lesson.level} ${lesson.rank} | Серия ${lesson.streak}д | ${lesson.xp} XP"
       style: "label"
       maxLines: 1
       fill: width
     }
     Text {
-      text: "${lesson.progress_bar} 🎯${lesson.daily_text} 🏆${lesson.mastery_text} 📚${lesson.total_count}"
+      text: "${lesson.progress_bar} Цель ${lesson.daily_text} | Мастерство ${lesson.mastery_text} | База ${lesson.total_count}"
       style: "label"
-      maxLines: 1
-      fill: width
-    } 🏆${lesson.mastery_text} 📚${lesson.total_count} ⚡${lesson.xp}"
-      style: "label"
-      opacity: 0.65
       maxLines: 1
       fill: width
     }
@@ -45,7 +40,6 @@ widget "english-tutor" {
         style: "title"
         color: "#4DD0E1"
         maxLines: 1
-        color: "#4DD0E1"
       }
       Text {
         text: "${lesson.phonetic}"
@@ -57,10 +51,9 @@ widget "english-tutor" {
         text: "${lesson.translation}"
         style: "title"
         color: "#4DD0E1"
-        opacity: 0.85
+        opacity: 0.9
         maxLines: 2
         minLines: 1
-        color: "#4DD0E1"
       }
       Text {
         text: "${lesson.example}"
@@ -73,19 +66,23 @@ widget "english-tutor" {
       fill: width
       gap: 4
       Button { text: "${lesson.toggle_label}" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --toggle") }
-      Button { text: "⌨️ Писать" fill: width weight: 2 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --quiz") }
-      Button { text: "⏭" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --skip") }
-      Button { text: "🔁${lesson.today_count}" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --today") }
+      Button { text: "Писать" fill: width weight: 2 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --quiz") }
+      Button { text: "Дальше" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --skip") }
+      Button { text: "День ${lesson.today_count}" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --today") }
     }
     Row {
       fill: width
       gap: 4
-      Button { text: "😰" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --review again") }
-      Button { text: "😐" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --review good") }
-      Button { text: "😎" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --review easy") }
-      Button { text: "📊" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --stats") }
-      Button { text: "📥" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --download-bank") }
-      Button { text: "🗑" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --reset-confirm") }
+      Button { text: "Забыл" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --review again") }
+      Button { text: "Норм" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --review good") }
+      Button { text: "Легко" fill: width weight: 1 onTap: run("python3 ~/.cache/english-tutor/engine.py --review easy") }
+    }
+    Row {
+      fill: width
+      gap: 4
+      Button { text: "Статы" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --stats") }
+      Button { text: "Скачать" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --download-bank") }
+      Button { text: "Сброс" fill: width weight: 1 onTap: terminal("python3 ~/.cache/english-tutor/engine.py --reset-confirm") }
     }
   }
 }

@@ -260,13 +260,13 @@ def emit(s, cfg, bank):
             "word": cur["word"], "phonetic": cur.get("phonetic",""),
             "translation": cur["translation"] if rev else "👁 Нажми на глаз",
             "example": cur.get("example","") if rev else "💡 Сначала вспомни сам",
-            "toggle_label": "🙈" if rev else "👁",
+            "toggle_label": "Скрыть" if rev else "Показать",
         }
     else:
         payload = {
             "word": "🎉 Цель дня!", "phonetic": "Отличная работа",
             "translation": "Все слова на сегодня повторены",
-            "example": "Закрепи через 🔁 День", "toggle_label": "👁",
+            "example": "Закрепи через 🔁 День", "toggle_label": "Показать",
         }
     total_short = _fmt_num(total)
     payload.update({
